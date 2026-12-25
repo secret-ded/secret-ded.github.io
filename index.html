@@ -178,7 +178,7 @@
   .polaroids{display:flex; flex-wrap:wrap; justify-content:center; gap:26px;}
   .polaroid{
     background:#fff; padding:12px 12px 16px; border-radius:4px;
-    box-shadow:0 12px 28px rgba(0,0,0,.42); width:clamp(130px, 28vw, 230px);
+    box-shadow:0 12px 28px rgba(0,0,0,.42); width:clamp(150px, 30vw, 250px);
     transition:.3s; border:1px solid rgba(193,18,31,.15);
   }
   .polaroid:nth-child(1){transform:rotate(-5deg);}
@@ -186,7 +186,10 @@
   .polaroid:nth-child(3){transform:rotate(-2deg);}
   .polaroid:hover{transform:rotate(0) scale(1.06); z-index:5; box-shadow:0 16px 36px rgba(193,18,31,.4);}
   .polaroid img{width:100%; aspect-ratio:1; object-fit:cover; display:block; border-radius:2px;}
-  @media (max-width:560px){ .polaroids{gap:14px;} }
+  @media (max-width:600px){
+    .polaroids{gap:16px;}
+    .polaroid{width:clamp(170px, 46vw, 240px); padding:12px 12px 16px;}
+  }
 
   /* Сетка */
   .grid{
@@ -547,18 +550,19 @@
   .vf-message{
     position:absolute;
     left:50%;
-    bottom:78px;
+    bottom:84px;
     transform:translateX(-50%);
-    max-width:min(680px, calc(100% - 48px));
-    background:rgba(0,0,0,.58);
-    border:1px solid rgba(255,255,255,.28);
+    max-width:min(780px, calc(100% - 48px));
+    background:rgba(0,0,0,.64);
+    border:1px solid rgba(255,255,255,.32);
     color:#fff;
     font-family:'Courier New', monospace;
-    font-size:14px;
+    font-size:21px;
+    font-weight:700;
     line-height:1.45;
     letter-spacing:.2px;
-    padding:10px 16px;
-    border-radius:10px;
+    padding:14px 22px;
+    border-radius:12px;
     text-align:center;
     backdrop-filter:blur(3px);
     text-shadow:0 1px 4px rgba(0,0,0,.85);
@@ -614,7 +618,13 @@
     .vf-rec{top:22px; font-size:12px; letter-spacing:2px;}
     .vf-time{top:22px; right:34px; font-size:12px;}
     .vf-bottom{bottom:22px; font-size:10px; letter-spacing:2px;}
-    .vf-message{bottom:66px; font-size:12px; padding:8px 12px;}
+    .vf-message{
+      bottom:76px;
+      font-size:16.5px;
+      line-height:1.4;
+      padding:11px 14px;
+      max-width:calc(100% - 28px);
+    }
   }
 </style>
 </head>
@@ -772,7 +782,7 @@
   </div>
   <div class="vf-time" id="vf-time">00:00:00</div>
   <div class="vf-message">
-    Спасибо за твой безвозмездный труд ради других: два года лекций для всего потока. Это правда важно.
+    Спасибо за твой безвозмездный труд ради других: два года лекций для всего потока. Это очень ценно.
   </div>
   <div class="vf-bottom">STANDBY · 4K · 60FPS</div>
 </div>
@@ -880,16 +890,18 @@
   }
 
   const predictions = [
-    'Препод скажет «сдано» ещё до того, как ты успеешь занервничать.',
-    'Банка арахисовой пасты окажется бездонной.',
-    'В нужный момент под рукой окажется нужная отвёртка.',
-    'Сессия закроется быстрее, чем остынет чай.',
     'Курсовая работа будет сдана на отлично.',
-    'Твоя доброта вернётся в двойном размере, как и обещано.',
-    'Один из дней 2027 запомнится так, что захочется повторить.',
-    'Планы сорвутся только для того, чтобы случилось что-то лучше.',
-    'Кто-то скажет тебе спасибо именно в тот день, когда это будет нужно.',
-    'Всё сложится. Возможно, даже с первого раза.'
+    'Нужный друг окажется рядом ровно в ту секунду, когда понадобится помощь.',
+    'Вечерняя прогулка под музыку подарит гениальную идею.',
+    'Получишь крутой подарок вообще без повода.',
+    'Наконец-то закроешь дело, которое тянулось еще с 2026 года.',
+    'Сдашь сложный экзамен быстрее всех и пойдешь гулять.',
+    'Успеешь сохранить важный файл за секунду до сбоя.',
+    'Почувствуешь, что находишься ровно там, где нужно, и в самое правильное время.',
+    'Наконец-то наладишь режим и выспишься.',
+    'Поймаешь такой вайб в наушниках по дороге домой, что не захочешь заходить.',
+    'Найдешь в себе талант, о котором раньше даже не догадывался.',
+    'Поймаешь себя на мысли, что улыбаешься вообще без причины, просто потому что хорошо.'
   ];
   let predictionIndex = -1;
 
