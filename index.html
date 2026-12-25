@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{min-height:100%;}
+  body{
+    font-family:'Playfair Display', Georgia, serif;
+    color:#fdf6e3;
+    background:
+      radial-gradient(1100px 560px at 15% -10%, rgba(193,18,31,.35), transparent 60%),
+      radial-gradient(1000px 520px at 90% 110%, rgba(193,18,31,.28), transparent 60%),
+      radial-gradient(900px 500px at 50% 50%, rgba(45,106,79,.35), transparent 70%),
+      linear-gradient(160deg, #14512e 0%, #0c3a20 50%, #082a17 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none; z-index:0;
+  }
+
+  /* Снег */
+  #snowflakes{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;}
+  .snowflake{
+    position:absolute; top:-12px;
+    border-radius:50%;
+    background:rgba(255,255,255,.85);
+    box-shadow:0 0 6px rgba(255,255,255,.55);
+    animation:fall linear infinite;
+    pointer-events:none;
+  }
+  @keyframes fall{to{transform:translateY(110vh);}}
+
+  /* Шары на фоне */
+  .bauble{position:fixed; z-index:1; width:72px; height:72px; border-radius:50%; pointer-events:none; opacity:.85;}
+  .bauble::before{content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:14px; height:12px; border-radius:3px; background:#ffd166;}
+  .bauble::after{content:''; position:absolute; top:9px; left:15px; width:12px; height:22px; border-radius:50%; background:rgba(255,255,255,.35); filter:blur(2px);}
+  .bauble--red{background:radial-gradient(circle at 35% 30%, #ff9a9a, #c1121f 55%, #6d0710); box-shadow: inset -8px -8px 16px rgba(0,0,0,.45), 0 8px 22px rgba(0,0,0,.45);}
+  .bauble--green{background:radial-gradient(circle at 35% 30%, #8ff0b8, #2d6a4f 55%, #0d2b1d); box-shadow: inset -8px -8px 16px rgba(0,0,0,.45), 0 8px 22px rgba(0,0,0,.45);}
+  .bauble--gold{background:radial-gradient(circle at 35% 30%, #fff3b0, #ffd166 55%, #b8860b); box-shadow: inset -8px -8px 16px rgba(0,0,0,.45), 0 8px 22px rgba(0,0,0,.45);}
+  .bauble.tl{top:5%; left:3%;}
+  .bauble.tr{top:9%; right:4%; width:56px; height:56px;}
+  .bauble.br{bottom:5%; right:3%;}
+  @media (max-width:560px){
+    .bauble{width:48px;height:48px; opacity:.6;}
+    .bauble.tr{display:none;}
+    .bauble.tl{top:2%; left:2%;}
+    .bauble.br{bottom:2%; right:2%;}
+  }
+
+  .container{max-width:1080px; margin:0 auto; padding:24px 18px 40px; position:relative; z-index:10;}
+  .hidden{display:none !important;}
+  .center{text-align:center;}
+
+  /* Вход */
+  #login-screen{display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:20px;}
+  .login-box{
+    background:linear-gradient(180deg,#fffdf5,#fdf6e3);
+    border:3px solid #c1121f;
+    border-radius:20px;
+    padding:40px 34px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5), 0 0 0 6px rgba(255,209,102,.15);
+    max-width:440px; width:100%;
+    transform:rotate(-1.2deg);
+    position:relative;
+  }
+  .login-box::before{
+    content:''; position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:88px; height:22px; background:linear-gradient(180deg,#e63946,#c1121f);
+    border-radius:3px; box-shadow:0 3px 8px rgba(0,0,0,.4);
+    border-left:2px dashed rgba(255,255,255,.35); border-right:2px dashed rgba(255,255,255,.35);
+  }
+  .login-box h1{
+    color:#c1121f;
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:900;
+    font-size:clamp(28px, 6vw, 38px);
+    line-height:1.15;
+    margin-bottom:10px;
+  }
+  .login-box p{color:#2e7d32; margin-bottom:22px; font-size:16px;}
+  .login-box .login-hint{
+    color:#c1121f;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.45;
+    background:rgba(193,18,31,.07);
+    border:1px dashed rgba(193,18,31,.45);
+    border-radius:10px;
+    padding:10px 12px;
+    margin:0 0 18px;
+  }
+  input{
+    background:#fff; border:2px solid #c1121f; color:#14261c;
+    padding:14px; font-size:18px; text-align:center; width:100%; max-width:360px;
+    margin:0 0 16px; border-radius:10px; text-transform:uppercase; letter-spacing:2px;
+    font-family:'Playfair Display', serif;
+  }
+  input:focus{outline:none; border-color:#2d6a4f; box-shadow:0 0 0 4px rgba(45,106,79,.18);}
+  button{
+    background:linear-gradient(135deg,#c1121f,#8b0000); color:#fff; border:none;
+    padding:14px 36px; font-size:17px; font-weight:700; cursor:pointer;
+    border-radius:10px; text-transform:uppercase; transition:.25s;
+    font-family:'Playfair Display', serif; letter-spacing:1px;
+    box-shadow:0 6px 0 #6d0710, 0 10px 22px rgba(0,0,0,.4);
+  }
+  button:hover{transform:translateY(-2px); box-shadow:0 8px 0 #6d0710, 0 12px 26px rgba(0,0,0,.45);}
+  button:active{transform:translateY(3px); box-shadow:0 2px 0 #6d0710, 0 4px 10px rgba(0,0,0,.4);}
+  .error{color:#c1121f; margin-top:14px; display:none; font-weight:600;}
+
+  /* Видео-вступление */
+  .video-modal{display:none; position:fixed; inset:0; background:#000; z-index:9999;}
+  .video-modal.active{display:block;}
+  .video-modal video{width:100vw; height:100vh; object-fit:cover; display:block;}
+  #skip-btn{
+    display:none; position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+    background:rgba(255,255,255,.15); border:2px solid #fff; color:#fff;
+    padding:12px 30px; font-size:16px; font-weight:700; cursor:pointer;
+    border-radius:30px; backdrop-filter:blur(4px); z-index:10000;
+    font-family:'Playfair Display', serif;
+  }
+  #skip-btn.show{display:block;}
+  #skip-btn:hover{background:#c1121f; border-color:#c1121f; color:#fff;}
+  #unmute-btn{
+    display:none; position:fixed; bottom:92px; left:50%; transform:translateX(-50%);
+    background:#ffd166; border:2px solid #fff; color:#14261c;
+    padding:12px 28px; font-size:15px; font-weight:800; cursor:pointer;
+    border-radius:30px; backdrop-filter:blur(4px); z-index:10000;
+    font-family:'Playfair Display', serif;
+    box-shadow:0 6px 18px rgba(0,0,0,.45);
+  }
+  #unmute-btn.show{display:block;}
+  #unmute-btn:hover{background:#fff;}
+
+  /* Главный экран */
+  #main-screen{padding-top:24px;}
+
+  .title-banner{
+    background:#fff; display:inline-block; padding:8px 36px; border-radius:8px;
+    border-bottom:4px solid #c1121f; margin:0 auto 26px;
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
+    transform:rotate(-1deg);
+    cursor:pointer;
+    user-select:none;
+  }
+  .title-banner h1{
+    color:#c1121f;
+    font-family:Georgia, 'Times New Roman', serif;
+    font-style:italic; font-weight:bold;
+    font-size:clamp(34px, 9vw, 60px);
+    line-height:1.05;
+  }
+
+  /* Воспоминания */
+  .memories{text-align:center; margin:6px 0 30px;}
+  .section-title{
+    background:#fff; display:inline-block; padding:10px 28px; border-radius:8px;
+    border-bottom:4px solid #c1121f; box-shadow:0 8px 22px rgba(0,0,0,.35);
+    color:#c1121f;
+    font-family:'Playfair Display', Georgia, serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(24px, 5.5vw, 34px);
+    margin-bottom:22px;
+    transform:rotate(0.8deg);
+  }
+  .polaroids{display:flex; flex-wrap:wrap; justify-content:center; gap:26px;}
+  .polaroid{
+    background:#fff; padding:12px 12px 16px; border-radius:4px;
+    box-shadow:0 12px 28px rgba(0,0,0,.42); width:clamp(130px, 28vw, 230px);
+    transition:.3s; border:1px solid rgba(193,18,31,.15);
+  }
+  .polaroid:nth-child(1){transform:rotate(-5deg);}
+  .polaroid:nth-child(2){transform:rotate(3deg);}
+  .polaroid:nth-child(3){transform:rotate(-2deg);}
+  .polaroid:hover{transform:rotate(0) scale(1.06); z-index:5; box-shadow:0 16px 36px rgba(193,18,31,.4);}
+  .polaroid img{width:100%; aspect-ratio:1; object-fit:cover; display:block; border-radius:2px;}
+  @media (max-width:560px){ .polaroids{gap:14px;} }
+
+  /* Сетка */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:20px;
+    align-items:start;
+    padding:10px 0;
+  }
+  .card{
+    position:relative;
+    border-radius:14px;
+    padding:26px 22px 22px;
+    box-shadow:0 14px 32px rgba(0,0,0,.4);
+    line-height:1.6;
+    font-size:15.5px;
+    transition:transform .25s ease, box-shadow .25s ease;
+    will-change:transform;
+  }
+  .card::before{
+    content:''; position:absolute; top:-9px; left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    width:64px; height:16px;
+    background:rgba(255,215,100,.6);
+    border-radius:2px;
+    box-shadow:0 2px 5px rgba(0,0,0,.25);
+    border-left:2px dashed rgba(0,0,0,.08);
+    border-right:2px dashed rgba(0,0,0,.08);
+    pointer-events:none;
+  }
+
+  .card--light{background:linear-gradient(180deg,#fffdf5,#fdf6e3); color:#14261c; border:2px solid rgba(193,18,31,.25);}
+  .card--green{background:linear-gradient(160deg,#245c42,#1b4332); color:#fdf6e3; border:2px solid rgba(255,209,102,.4);}
+  .card--gold{background:linear-gradient(160deg,#f7e3a1,#e8c96a); color:#3a2c0a; border:2px solid rgba(193,18,31,.3);}
+  .card--red{background:linear-gradient(160deg,#d62828,#a80f1a); color:#fdf6e3; border:2px solid rgba(255,209,102,.4);}
+  .card--gray{background:linear-gradient(180deg,#f4f1e8,#e8e3d5); color:#2a2a2a; border:2px solid rgba(0,0,0,.08);}
+
+  .card--intro{grid-column:span 3;}
+  .card--wishes-list{grid-column:span 3;}
+  .card--wishes{grid-column:span 2;}
+  .card--strong{grid-column:span 2;}
+  .card--meme{grid-column:span 2;}
+  .card--quote{grid-column:span 2;}
+  .card--oracle{grid-column:span 2;}
+  .card--fireplace{grid-column:span 2;}
+  .card--gray-block{grid-column:span 2;}
+  .card--rating{grid-column:span 4; text-align:center; background:linear-gradient(180deg,#fffdf5,#fdf6e3); color:#14261c; border:2px solid rgba(193,18,31,.3);}
+
+  /* Лёгкие повороты */
+  .grid > .card:nth-child(1){transform:rotate(-1deg);}
+  .grid > .card:nth-child(2){transform:rotate(0.9deg);}
+  .grid > .card:nth-child(3){transform:rotate(-0.7deg);}
+  .grid > .card:nth-child(4){transform:rotate(1deg);}
+  .grid > .card:nth-child(5){transform:rotate(-0.8deg);}
+  .grid > .card:nth-child(6){transform:rotate(0.7deg);}
+  .grid > .card:nth-child(7){transform:rotate(-0.6deg);}
+  .grid > .card:nth-child(8){transform:rotate(0.8deg);}
+  .grid > .card:nth-child(9){transform:rotate(-0.7deg);}
+  .grid > .card:nth-child(10){transform:rotate(0.6deg);}
+  .grid > .card:hover{transform:rotate(0deg) translateY(-4px); box-shadow:0 22px 46px rgba(0,0,0,.55);}
+
+  .card--intro .intro-text{
+    font-size:clamp(20px, 2.4vw, 26px);
+    font-weight:700;
+    color:#c1121f;
+    margin:0;
+    line-height:1.25;
+  }
+  .card--green .lead{
+    font-weight:700;
+    color:#ffd166;
+    font-size:18px;
+    margin:0 0 12px;
+  }
+  .card--green ul{margin:0; padding-left:22px;}
+  .card--green li{margin-bottom:8px; color:#fdf6e3;}
+  .card--green li::marker{color:#ffd166; font-size:1.1em;}
+  .card--green li:last-child{margin-bottom:0;}
+
+  .card--wishes p{font-style:italic; font-weight:600; margin:0;}
+  .card--strong p{font-weight:700; margin:0; font-size:16px;}
+
+  .card--quote{
+    text-align:center;
+    font-style:italic;
+    color:#0d3b22;
+    font-size:17px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card--quote p{margin:0;}
+
+  .card--gray-block p{margin:0; font-size:15px; line-height:1.6; color:#2a2a2a;}
+
+  /* Мем с котиком */
+  .card--meme{
+    padding:18px 14px 14px;
+    background:#fff;
+    color:#14261c;
+    border:2px solid rgba(193,18,31,.3);
+    text-align:center;
+    cursor:pointer;
+    user-select:none;
+  }
+  .card--meme img{
+    width:100%;
+    aspect-ratio:1;
+    object-fit:cover;
+    border-radius:8px;
+    display:block;
+    margin-bottom:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+  }
+  .card--meme .meme-caption{
+    font-size:13px;
+    font-weight:600;
+    color:#c1121f;
+    min-height:20px;
+  }
+  .card--meme .meme-stamp{
+    display:none;
+    margin-top:8px;
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#2d6a4f;
+    border:2px solid #2d6a4f;
+    border-radius:6px;
+    padding:4px 8px;
+    transform:rotate(-3deg);
+  }
+  .card--meme.approved .meme-stamp{display:inline-block;}
+
+  /* Предсказание */
+  .card--oracle{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .card--oracle h2{
+    font-size:20px;
+    margin:0;
+  }
+  .oracle-text{
+    font-size:16px;
+    font-weight:600;
+    min-height:96px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:10px;
+    background:rgba(0,0,0,.12);
+    border-radius:10px;
+    transition:opacity .15s ease;
+  }
+  .oracle-btn{
+    align-self:center;
+    padding:10px 20px;
+    font-size:14px;
+    box-shadow:0 4px 0 #6d0710, 0 6px 14px rgba(0,0,0,.35);
+  }
+
+  /* Карточка «Камин» */
+  .card--fireplace{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:12px;
+  }
+  .card--fireplace h2{
+    color:#c1121f;
+    font-size:20px;
+    margin:0;
+  }
+  .fireplace-visual{
+    position:relative;
+    width:140px;
+    height:100px;
+    margin:6px auto 2px;
+    background:radial-gradient(ellipse at center bottom, #2a1810 0%, #0a0503 85%);
+    border-radius:10px 10px 4px 4px;
+    overflow:hidden;
+    box-shadow: inset 0 8px 22px rgba(0,0,0,.85);
+    border:2px solid #4a2a1a;
+    transition:box-shadow .4s ease, border-color .4s ease;
+  }
+  .fp-flame-layer{
+    position:absolute;
+    bottom:16px; left:50%; transform:translateX(-50%);
+    width:80px; height:70px;
+    opacity:0;
+    transition:opacity .5s ease;
+  }
+  body.fireplace-on .fp-flame-layer{opacity:1;}
+  .fp-flame{
+    position:absolute;
+    bottom:0;
+    border-radius:50% 50% 35% 35%;
+    background:radial-gradient(ellipse at bottom, #fff9c4 0%, #ffd166 22%, #ff9500 55%, #ff5e00 80%, #c1121f 100%);
+    filter:blur(1px);
+    transform-origin:bottom center;
+    animation:flameFlicker .7s infinite alternate ease-in-out;
+  }
+  .fp-flame-1{left:8px; width:22px; height:44px; animation-delay:0s; animation-duration:.7s;}
+  .fp-flame-2{left:30px; width:28px; height:58px; animation-delay:.15s; animation-duration:.55s;}
+  .fp-flame-3{left:54px; width:18px; height:40px; animation-delay:.3s; animation-duration:.8s;}
+  @keyframes flameFlicker{
+    0%{transform:scaleY(1) scaleX(1) rotate(-3deg);}
+    50%{transform:scaleY(1.12) scaleX(.92) rotate(2deg);}
+    100%{transform:scaleY(.94) scaleX(1.05) rotate(-1deg);}
+  }
+  .fp-logs{
+    position:absolute;
+    bottom:4px; left:50%; transform:translateX(-50%);
+    display:flex; gap:2px;
+    z-index:2;
+  }
+  .fp-log{
+    width:44px; height:14px;
+    background:linear-gradient(180deg,#5a3a1a,#2a1a0a);
+    border-radius:3px;
+    box-shadow: inset 0 2px 3px rgba(0,0,0,.5);
+  }
+  .fp-log:first-child{transform:rotate(4deg) translateX(-4px);}
+  .fp-log:last-child{transform:rotate(-4deg) translateX(4px);}
+  body.fireplace-on .fireplace-visual{
+    box-shadow: inset 0 8px 22px rgba(0,0,0,.85), 0 0 42px rgba(255,120,0,.65);
+    border-color:rgba(255,150,50,.7);
+  }
+  body.fireplace-on .card--fireplace:not(:hover){
+    box-shadow:0 14px 32px rgba(0,0,0,.4), 0 0 50px rgba(255,150,50,.35);
+  }
+  .fp-btn{
+    padding:10px 22px;
+    font-size:14px;
+    box-shadow:0 4px 0 #6d0710, 0 6px 14px rgba(0,0,0,.35);
+  }
+
+  /* Оценка */
+  .card--rating h2{
+    color:#c1121f; margin:0 0 4px; font-size:20px;
+    font-family:'Playfair Display', serif;
+  }
+  .card--rating .sub{color:#666; margin:0 0 14px; font-size:14px;}
+  .slider-wrap{display:flex; align-items:center; gap:12px; justify-content:center; flex-wrap:wrap;}
+  input[type=range]{
+    -webkit-appearance:none; width:60%; max-width:360px; height:7px; border-radius:6px;
+    background:linear-gradient(90deg,#c1121f,#ffd700,#2d6a4f); border:none; cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:#fff; border:3px solid #c1121f; box-shadow:0 2px 5px rgba(0,0,0,.25);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid #c1121f;
+  }
+  .val{font-size:24px; font-weight:700; color:#c1121f; min-width:30px;}
+  .comment{margin-top:12px; font-size:15px; font-weight:600; color:#2e7d32; min-height:22px;}
+
+  /* Кнопка «Режим оператора» — увеличена */
+  .operator-toggle{
+    position:fixed; bottom:22px; right:22px;
+    z-index:200;
+    width:64px; height:64px;
+    border-radius:50%;
+    background:rgba(8,42,23,.82);
+    color:#fdf6e3;
+    border:3px solid rgba(255,209,102,.75);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:.25s;
+    box-shadow:0 6px 22px rgba(0,0,0,.5), 0 0 0 4px rgba(255,209,102,.12);
+    padding:0;
+  }
+  .operator-toggle:hover{
+    background:#c1121f;
+    border-color:#c1121f;
+    transform:scale(1.08);
+    box-shadow:0 8px 28px rgba(193,18,31,.55), 0 0 0 6px rgba(193,18,31,.18);
+  }
+  .operator-toggle svg{
+    width:30px; height:30px;
+  }
+  .operator-toggle .ot-off,
+  .operator-toggle .ot-on{display:flex; align-items:center; justify-content:center;}
+  .operator-toggle .ot-on{display:none;}
+  body.operator-mode .operator-toggle{background:#c1121f; border-color:#c1121f;}
+  body.operator-mode .operator-toggle .ot-off{display:none;}
+  body.operator-mode .operator-toggle .ot-on{display:flex;}
+  .rec-dot{
+    width:16px; height:16px; border-radius:50%;
+    background:#fff; box-shadow:0 0 12px #fff;
+    animation:blink 1s infinite;
+  }
+  @keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:.2;}
+  }
+
+  /* Видоискатель */
+  .viewfinder{
+    position:fixed; inset:0; pointer-events:none;
+    z-index:100; opacity:0; transition:opacity .4s ease;
+  }
+  body.operator-mode .viewfinder{opacity:1;}
+  .vf-vignette{
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.4) 100%);
+  }
+  .vf-corner{
+    position:absolute;
+    width:44px; height:44px;
+    border:0 solid #fff;
+    filter:drop-shadow(0 0 4px rgba(0,0,0,.7));
+  }
+  .vf-corner.tl{top:22px; left:22px; border-top-width:3px; border-left-width:3px;}
+  .vf-corner.tr{top:22px; right:22px; border-top-width:3px; border-right-width:3px;}
+  .vf-corner.bl{bottom:22px; left:22px; border-bottom-width:3px; border-left-width:3px;}
+  .vf-corner.br{bottom:22px; right:22px; border-bottom-width:3px; border-right-width:3px;}
+  .vf-line-h, .vf-line-v{position:absolute; background:rgba(255,255,255,.32);}
+  .vf-line-h{left:22px; right:22px; height:1px;}
+  .vf-line-h.top{top:33.33%;}
+  .vf-line-h.bottom{top:66.66%;}
+  .vf-line-v{top:22px; bottom:22px; width:1px;}
+  .vf-line-v.left{left:33.33%;}
+  .vf-line-v.right{left:66.66%;}
+  .vf-rec{
+    position:absolute; top:32px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:8px;
+    color:#fff; font-family:'Courier New', monospace;
+    font-size:14px; font-weight:700; letter-spacing:3px;
+    text-shadow:0 0 8px rgba(0,0,0,.85);
+  }
+  .vf-rec-dot{
+    width:12px; height:12px; border-radius:50%;
+    background:#c1121f;
+    box-shadow:0 0 14px #c1121f;
+    animation:blink 1s infinite;
+  }
+  .vf-time{
+    position:absolute; top:32px; right:44px;
+    color:#fff; font-family:'Courier New', monospace;
+    font-size:14px; font-weight:700; letter-spacing:1px;
+    text-shadow:0 0 8px rgba(0,0,0,.85);
+  }
+  .vf-bottom{
+    position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+    color:#fff; font-family:'Courier New', monospace;
+    font-size:11px; letter-spacing:3px;
+    text-shadow:0 0 8px rgba(0,0,0,.85);
+    opacity:.85;
+    white-space:nowrap;
+  }
+  .vf-message{
+    position:absolute;
+    left:50%;
+    bottom:78px;
+    transform:translateX(-50%);
+    max-width:min(680px, calc(100% - 48px));
+    background:rgba(0,0,0,.58);
+    border:1px solid rgba(255,255,255,.28);
+    color:#fff;
+    font-family:'Courier New', monospace;
+    font-size:14px;
+    line-height:1.45;
+    letter-spacing:.2px;
+    padding:10px 16px;
+    border-radius:10px;
+    text-align:center;
+    backdrop-filter:blur(3px);
+    text-shadow:0 1px 4px rgba(0,0,0,.85);
+  }
+  .vf-flash{
+    position:fixed; inset:0; background:#fff;
+    pointer-events:none; z-index:150; opacity:0;
+  }
+  .vf-flash.active{animation:vfFlash .45s ease;}
+  @keyframes vfFlash{
+    0%{opacity:0;}
+    15%{opacity:1;}
+    100%{opacity:0;}
+  }
+
+  /* Конфетти */
+  .confetti{position:fixed; width:10px; height:10px; pointer-events:none; z-index:1000; animation:cfall 3s linear forwards;}
+  @keyframes cfall{to{transform:translateY(100vh) rotate(720deg); opacity:0;}}
+
+  /* Планшет */
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2, 1fr); gap:18px;}
+    .card--intro, .card--wishes-list, .card--wishes, .card--strong,
+    .card--meme, .card--quote, .card--oracle, .card--fireplace, .card--gray-block{grid-column:span 1;}
+    .card--rating{grid-column:span 2;}
+    .grid > .card:nth-child(n){transform:rotate(0);}
+    .grid > .card:nth-child(odd){transform:rotate(-0.6deg);}
+    .grid > .card:nth-child(even){transform:rotate(0.6deg);}
+  }
+
+  /* Телефон */
+  @media (max-width:600px){
+    .container{padding:16px 12px 88px;}
+    .grid{grid-template-columns:1fr; gap:16px;}
+    .card--intro, .card--wishes-list, .card--wishes, .card--strong,
+    .card--meme, .card--quote, .card--oracle, .card--fireplace, .card--gray-block, .card--rating{grid-column:span 1;}
+    .card{padding:22px 18px 18px; font-size:15px;}
+    .card--quote{font-size:16px;}
+    .grid > .card:nth-child(odd){transform:rotate(-0.8deg);}
+    .grid > .card:nth-child(even){transform:rotate(0.8deg);}
+    .grid > .card:hover{transform:rotate(0deg) translateY(-2px);}
+    .login-box{padding:32px 22px;}
+    .operator-toggle{bottom:16px; right:16px; width:56px; height:56px; border-width:2.5px;}
+    .operator-toggle svg{width:26px; height:26px;}
+    .rec-dot{width:14px; height:14px;}
+    .vf-corner{width:32px; height:32px;}
+    .vf-corner.tl{top:14px; left:14px;}
+    .vf-corner.tr{top:14px; right:14px;}
+    .vf-corner.bl{bottom:14px; left:14px;}
+    .vf-corner.br{bottom:14px; right:14px;}
+    .vf-line-h{left:14px; right:14px;}
+    .vf-line-v{top:14px; bottom:14px;}
+    .vf-rec{top:22px; font-size:12px; letter-spacing:2px;}
+    .vf-time{top:22px; right:34px; font-size:12px;}
+    .vf-bottom{bottom:22px; font-size:10px; letter-spacing:2px;}
+    .vf-message{bottom:66px; font-size:12px; padding:8px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="snowflakes"></div>
+
+<div class="bauble bauble--red tl"></div>
+<div class="bauble bauble--gold tr"></div>
+<div class="bauble bauble--green br"></div>
+
+<!-- Видео-вступление -->
+<div class="video-modal" id="video-modal">
+  <video id="intro-video" playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <button id="unmute-btn" onclick="unmuteVideo()">Включить звук</button>
+  <button id="skip-btn" onclick="skipVideo()">Пропустить</button>
+</div>
+
+<!-- Вход -->
+<div class="container" id="login-screen">
+  <div class="login-box">
+    <h1>Тайный Санта</h1>
+    <p>Введи пароль из кроссворда, чтобы открыть послание</p>
+    <p class="login-hint">Внутри видео-сюрприз. Прибавь звук — без него не всё будет понятно.</p>
+    <input type="text" id="password" placeholder="ПАРОЛЬ" autocomplete="off" autocapitalize="characters">
+    <br>
+    <button onclick="checkPassword()">Открыть</button>
+    <p class="error" id="error">Неверный пароль. Проверь выделенные буквы.</p>
+  </div>
+</div>
+
+<!-- Главный -->
+<div class="container hidden" id="main-screen">
+
+  <!-- Кнопка «Режим оператора» -->
+  <button class="operator-toggle" id="operator-toggle" onclick="toggleOperator()" aria-label="Режим оператора" title="Режим оператора">
+    <span class="ot-off">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="23 7 16 12 23 17 23 7"></polygon>
+        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+      </svg>
+    </span>
+    <span class="ot-on">
+      <span class="rec-dot"></span>
+    </span>
+  </button>
+
+  <div class="center">
+    <div class="title-banner" id="title-banner"><h1>Happy New 2027!!!</h1></div>
+  </div>
+
+  <section class="memories">
+    <h2 class="section-title">Воспоминания этого года</h2>
+    <div class="polaroids">
+      <div class="polaroid"><img src="first.jpg" alt=""></div>
+      <div class="polaroid"><img src="second.jpg" alt=""></div>
+      <div class="polaroid"><img src="third.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <main class="grid">
+
+    <article class="card card--light card--intro">
+      <p class="intro-text">Ну что, Ваня, с наступающим праздником тебя.</p>
+    </article>
+
+    <article class="card card--green card--wishes-list">
+      <p class="lead">От всего сердца желаю тебе:</p>
+      <ul>
+        <li>жизни, наполненной яркими событиями и прекрасными людьми;</li>
+        <li>успешной учёбы и в дальнейшем работы, которая вызывает интерес;</li>
+        <li>резиновых нервов, чтобы закончить университет;</li>
+        <li>по базе любви, здоровья и всех благ.</li>
+      </ul>
+    </article>
+
+    <article class="card card--gold card--wishes">
+      <p>Пусть все твои самые заветные мечты и желания исполняются!!<br>
+      Надеюсь, 2027 год станет для тебя новым счастливым рубежом.</p>
+    </article>
+
+    <article class="card card--red card--strong">
+      <p>Пусть вся твоя доброта, инициатива и забота о других всегда возвращаются тебе в двойном объёме — ты этого реально очень сильно заслуживаешь!</p>
+    </article>
+
+    <!-- Мем с котиком -->
+    <article class="card card--meme" id="cat-card" onclick="approveCat()">
+      <img src="cat.jpg" alt="Новогодний котик">
+      <div class="meme-caption" id="cat-caption">Нажми на котика</div>
+      <div class="meme-stamp">Одобрено котиком</div>
+    </article>
+
+    <article class="card card--light card--quote">
+      <p>Как писал один небезызвестный человек: с наилучшими пожеланиями!</p>
+    </article>
+
+    <!-- Предсказание -->
+    <article class="card card--green card--oracle">
+      <h2>Предсказание на 2027</h2>
+      <div class="oracle-text" id="oracle-text">Нажми на кнопку — узнай, что тебя ждёт.</div>
+      <button class="oracle-btn" onclick="nextPrediction()">Тянуть билет</button>
+    </article>
+
+    <!-- Камин -->
+    <article class="card card--light card--fireplace" id="fireplace-card">
+      <h2>Камин</h2>
+      <div class="fireplace-visual">
+        <div class="fp-flame-layer">
+          <div class="fp-flame fp-flame-1"></div>
+          <div class="fp-flame fp-flame-2"></div>
+          <div class="fp-flame fp-flame-3"></div>
+        </div>
+        <div class="fp-logs">
+          <div class="fp-log"></div>
+          <div class="fp-log"></div>
+        </div>
+      </div>
+      <button class="fp-btn" id="fp-btn" onclick="toggleFireplace()">Разжечь</button>
+    </article>
+
+    <article class="card card--gray card--gray-block">
+      <p>Я надеюсь, что подарок тебе понравился и принёс положительные эмоции.<br>
+      Какой теперь шанс меня угадать? Поднялся с 12,5% до 100% или нет?</p>
+    </article>
+
+    <article class="card card--rating">
+      <h2>Оцени подарок</h2>
+      <p class="sub">Насколько тебе понравился подарок от Тайного Санты?</p>
+      <div class="slider-wrap">
+        <span class="val" id="val">3</span>
+        <input type="range" id="slider" min="1" max="5" step="1" value="3" oninput="rateGift(this.value)">
+      </div>
+      <div class="comment" id="comment"></div>
+    </article>
+
+  </main>
+</div>
+
+<!-- Видоискатель оператора -->
+<div class="viewfinder" id="viewfinder" aria-hidden="true">
+  <div class="vf-vignette"></div>
+  <div class="vf-corner tl"></div>
+  <div class="vf-corner tr"></div>
+  <div class="vf-corner bl"></div>
+  <div class="vf-corner br"></div>
+  <div class="vf-line-h top"></div>
+  <div class="vf-line-h bottom"></div>
+  <div class="vf-line-v left"></div>
+  <div class="vf-line-v right"></div>
+  <div class="vf-rec">
+    <span class="vf-rec-dot"></span>
+    <span>REC</span>
+  </div>
+  <div class="vf-time" id="vf-time">00:00:00</div>
+  <div class="vf-message">
+    Спасибо за твой безвозмездный труд ради других: два года лекций для всего потока. Это правда важно.
+  </div>
+  <div class="vf-bottom">STANDBY · 4K · 60FPS</div>
+</div>
+<div class="vf-flash" id="vf-flash"></div>
+
+<script>
+  const PASSWORD = 'БАРМОГЛОТИК';
+
+  function createSnowflakes(){
+    const c = document.getElementById('snowflakes');
+    for(let i = 0; i < 44; i++){
+      const s = document.createElement('div');
+      s.className = 'snowflake';
+      const size = Math.random() * 5 + 2;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      s.style.animationDelay = Math.random() * 6 + 's';
+      s.style.opacity = (Math.random() * 0.6 + 0.25).toFixed(2);
+      c.appendChild(s);
+    }
+  }
+
+  function checkPassword(){
+    const pass = document.getElementById('password').value.toUpperCase().trim();
+    if(pass === PASSWORD){ showIntroVideo(); }
+    else { document.getElementById('error').style.display = 'block'; }
+  }
+
+  function showIntroVideo(){
+    const modal = document.getElementById('video-modal');
+    const video = document.getElementById('intro-video');
+    const unmute = document.getElementById('unmute-btn');
+    modal.classList.add('active');
+    document.getElementById('skip-btn').classList.remove('show');
+    unmute.classList.remove('show');
+
+    video.muted = false;
+    video.volume = 1;
+
+    const playPromise = video.play();
+    if(playPromise !== undefined){
+      playPromise.catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+        unmute.classList.add('show');
+      });
+    }
+
+    setTimeout(() => {
+      document.getElementById('skip-btn').classList.add('show');
+    }, 8000);
+  }
+
+  function unmuteVideo(){
+    const video = document.getElementById('intro-video');
+    video.muted = false;
+    video.volume = 1;
+    video.play().catch(() => {});
+    document.getElementById('unmute-btn').classList.remove('show');
+  }
+
+  function skipVideo(){
+    const modal = document.getElementById('video-modal');
+    const video = document.getElementById('intro-video');
+    video.pause();
+    video.currentTime = 0;
+    modal.classList.remove('active');
+    document.getElementById('unmute-btn').classList.remove('show');
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('main-screen').classList.remove('hidden');
+    createConfetti();
+    window.scrollTo(0, 0);
+  }
+
+  function createConfetti(count){
+    const total = count || 80;
+    const colors = ['#c1121f','#ffd700','#fff','#2d6a4f','#ff8a80'];
+    for(let i = 0; i < total; i++){
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.top = '-10px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, i * 30);
+    }
+  }
+
+  function rateGift(v){
+    document.getElementById('val').textContent = v;
+    const texts = {
+      1:'Тайный Санта грустит, забившись в угол...',
+      2:'Тайный Санта думает, что можно было сделать лучше',
+      3:'Тайный Санта задумался',
+      4:'Тайный Санта радостно улыбается',
+      5:'Тайный Санта ОЧЕНЬ доволен и горд!'
+    };
+    document.getElementById('comment').textContent = texts[v];
+    if(v === '5') createConfetti(120);
+  }
+
+  const predictions = [
+    'Препод скажет «сдано» ещё до того, как ты успеешь занервничать.',
+    'Банка арахисовой пасты окажется бездонной.',
+    'В нужный момент под рукой окажется нужная отвёртка.',
+    'Сессия закроется быстрее, чем остынет чай.',
+    'Курсовая работа будет сдана на отлично.',
+    'Твоя доброта вернётся в двойном размере, как и обещано.',
+    'Один из дней 2027 запомнится так, что захочется повторить.',
+    'Планы сорвутся только для того, чтобы случилось что-то лучше.',
+    'Кто-то скажет тебе спасибо именно в тот день, когда это будет нужно.',
+    'Всё сложится. Возможно, даже с первого раза.'
+  ];
+  let predictionIndex = -1;
+
+  function nextPrediction(){
+    let next = Math.floor(Math.random() * predictions.length);
+    if(predictions.length > 1 && next === predictionIndex){
+      next = (next + 1) % predictions.length;
+    }
+    predictionIndex = next;
+    const el = document.getElementById('oracle-text');
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.textContent = predictions[next];
+      el.style.opacity = '1';
+    }, 150);
+  }
+
+  function approveCat(){
+    const card = document.getElementById('cat-card');
+    card.classList.add('approved');
+    document.getElementById('cat-caption').textContent = 'Котик проверил подарок и всё одобрил';
+    createConfetti(35);
+  }
+
+  /* Камин */
+  function toggleFireplace(){
+    const on = document.body.classList.toggle('fireplace-on');
+    document.getElementById('fp-btn').textContent = on ? 'Потушить' : 'Разжечь';
+  }
+
+  /* Режим оператора */
+  let operatorStartTime = null;
+  let operatorInterval = null;
+
+  function toggleOperator(){
+    const isOn = document.body.classList.toggle('operator-mode');
+
+    const flash = document.getElementById('vf-flash');
+    flash.classList.remove('active');
+    void flash.offsetWidth;
+    flash.classList.add('active');
+
+    if(isOn){
+      operatorStartTime = Date.now();
+      updateTimecode();
+      if(operatorInterval) clearInterval(operatorInterval);
+      operatorInterval = setInterval(updateTimecode, 1000);
+    } else {
+      if(operatorInterval){ clearInterval(operatorInterval); operatorInterval = null; }
+      operatorStartTime = null;
+      document.getElementById('vf-time').textContent = '00:00:00';
+    }
+  }
+
+  function updateTimecode(){
+    if(!operatorStartTime) return;
+    const elapsed = Math.floor((Date.now() - operatorStartTime) / 1000);
+    const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+    const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+    const s = String(elapsed % 60).padStart(2, '0');
+    document.getElementById('vf-time').textContent = `${h}:${m}:${s}`;
+  }
+
+  // Пасхалка: 3 клика по заголовку
+  let titleClicks = 0;
+  document.addEventListener('DOMContentLoaded', function(){
+    createSnowflakes();
+    const inp = document.getElementById('password');
+    if(inp){
+      inp.addEventListener('keydown', function(e){
+        if(e.key === 'Enter') checkPassword();
+      });
+    }
+    const banner = document.getElementById('title-banner');
+    if(banner){
+      banner.addEventListener('click', function(){
+        titleClicks++;
+        if(titleClicks === 3){
+          titleClicks = 0;
+          createConfetti(100);
+          const o = document.getElementById('oracle-text');
+          if(o) o.textContent = 'Секретный код активирован: 2027 будет твоим годом.';
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
